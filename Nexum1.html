@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUM - Pantalla Principal</title>
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --accent: #ff9100;
+            --background: #f5f5f5;
+            --text: #202124;
+            --surface: #ffffff;
+            --error: #d93025;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background-color: var(--background);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 72px);
+        }
+        
+        .sidebar {
+            width: 280px;
+            background-color: var(--surface);
+            padding: 1.5rem;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-item:hover {
+            background-color: rgba(26, 115, 232, 0.1);
+        }
+        
+        .nav-item.active {
+            background-color: rgba(26, 115, 232, 0.15);
+            font-weight: bold;
+        }
+        
+        .nav-icon {
+            margin-right: 1rem;
+            width: 24px;
+            text-align: center;
+        }
+        
+        .content {
+            flex-grow: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+        
+        .feature-card {
+            background-color: var(--surface);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .feature-icon {
+            font-size: 1.5rem;
+            margin-right: 0.75rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0d62c9;
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-accent:hover {
+            background-color: #e68200;
+        }
+        
+        .visual-alert {
+            border-left: 4px solid var(--accent);
+            padding: 1rem;
+            margin: 1rem 0;
+            background-color: rgba(255, 145, 0, 0.05);
+        }
+        
+        .transcription-result {
+            min-height: 120px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 1rem;
+            margin: 1rem 0;
+            background-color: #f9f9f9;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+        }
+        
+        .sign-language-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 1rem;
+        }
+        
+        .sign-language-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                order: 2;
+            }
+            
+            .content {
+                order: 1;
+            }
+            
+            .header {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>NEXUM</h1>
+        <div class="user-menu">
+            <span>Hola, Jhon Jaime</span>
+            <div class="user-avatar">JJ</div>
+        </div>
+    </div>
+    
+    <div class="main-container">
+        <div class="sidebar">
+            <div class="nav-item active">
+                <div class="nav-icon">🎤</div>
+                <span>Voz a Texto</span>
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">📝</div>
+                <span>Texto a Voz</span>
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">👐</div>
+                <span>Diccionario de Señas</span>
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">💬</div>
+                <span>Comunicación Rápida</span>
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">⚙️</div>
+                <span>Configuración</span>
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">❓</div>
+                <span>Ayuda</span>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="feature-card">
+                <div class="feature-header">
+                    <div class="feature-icon">🎤</div>
+                    <h2>Conversor de Voz a Texto</h2>
+                </div>
+                <p>Convierte tu voz en texto en tiempo real. Haz clic en el botón y comienza a hablar.</p>
+                <button class="btn btn-primary" id="startRecording">Iniciar Grabación</button>
+                <button class="btn" id="stopRecording" disabled>Detener Grabación</button>
+                
+                <div class="visual-alert">
+                    <strong>Estado:</strong> <span id="recordingStatus">Listo para grabar</span>
+                </div>
+                
+                <h3>Transcripción:</h3>
+                <div id="transcriptionResult" class="transcription-result">
+                    El texto transcrito aparecerá aquí...
+                </div>
+                
+                <button class="btn" id="saveTranscription">Guardar Transcripción</button>
+                <button class="btn" id="clearTranscription">Limpiar</button>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-header">
+                    <div class="feature-icon">📝</div>
+                    <h2>Conversor de Texto a Voz</h2>
+                </div>
+                <p>Escribe texto y conviértelo en voz. Ajusta la velocidad y el tono según tus preferencias.</p>
+                
+                <textarea placeholder="Escribe el texto que quieres convertir a voz..." rows="4"></textarea>
+                
+                <div style="margin: 1rem 0;">
+                    <label>Velocidad: </label>
+                    <input type="range" min="0.5" max="2" step="0.1" value="1">
+                    
+                    <label style="margin-left: 1rem;">Tono: </label>
+                    <input type="range" min="0.5" max="2" step="0.1" value="1">
+                </div>
+                
+                <button class="btn btn-accent">Reproducir</button>
+                <button class="btn">Pausar</button>
+                <button class="btn">Detener</button>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-header">
+                    <div class="feature-icon">👐</div>
+                    <h2>Diccionario de Señas</h2>
+                </div>
+                <p>Busca y aprende señas del lenguaje de signos.</p>
+                
+                <input type="text" placeholder="Buscar palabra..." style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px;">
+                
+                <div class="sign-language-container">
+                    <img src="https://i.imgur.com/9RXXpQ3.png" alt="Representación de seña para 'Hola'" class="sign-language-image">
+                    <p><strong>Hola</strong>: Extiende la mano con la palma hacia afuera y realiza un movimiento de saludo.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const startBtn = document.getElementById('startRecording');
+            const stopBtn = document.getElementById('stopRecording');
+            const statusEl = document.getElementById('recordingStatus');
+            const transcriptionEl = document.getElementById('transcriptionResult');
+            
+            let recognition;
+            let isRecording = false;
+            
+            // Verificar compatibilidad con Web Speech API
+            if ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window) {
+                recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+                recognition.continuous = true;
+                recognition.lang = 'es-ES';
+                recognition.interimResults = true;
+                
+                recognition.onstart = function() {
+                    isRecording = true;
+                    startBtn.disabled = true;
+                    stopBtn.disabled = false;
+                    statusEl.textContent = 'Grabando...';
+                    statusEl.style.color = '#d93025';
+                };
+                
+                recognition.onresult = function(event) {
+                    let transcript = '';
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        if (event.results[i].isFinal) {
+                            transcript += event.results[i][0].transcript;
+                        }
+                    }
+                    transcriptionEl.textContent += transcript + ' ';
+                };
+                
+                recognition.onerror = function(event) {
+                    console.error('Error en reconocimiento de voz:', event.error);
+                    statusEl.textContent = 'Error: ' + event.error;
+                    stopRecording();
+                };
+                
+                recognition.onend = function() {
+                    stopRecording();
+                };
+                
+                startBtn.addEventListener('click', function() {
+                    try {
+                        recognition.start();
+                    } catch (error) {
+                        statusEl.textContent = 'Error al iniciar la grabación';
+                        console.error(error);
+                    }
+                });
+                
+                stopBtn.addEventListener('click', function() {
+                    stopRecording();
+                });
+                
+                function stopRecording() {
+                    if (isRecording) {
+                        recognition.stop();
+                        isRecording = false;
+                        startBtn.disabled = false;
+                        stopBtn.disabled = true;
+                        statusEl.textContent = 'Grabación detenida';
+                        statusEl.style.color = '#1e8e3e';
+                    }
+                }
+            } else {
+                // Navegador no compatible
+                startBtn.disabled = true;
+                statusEl.textContent = 'Funcionalidad no compatible con tu navegador';
+                statusEl.style.color = '#d93025';
+            }
+            
+            // Limpiar transcripción
+            document.getElementById('clearTranscription').addEventListener('click', function() {
+                transcriptionEl.textContent = '';
+            });
+            
+            // Guardar transcripción
+            document.getElementById('saveTranscription').addEventListener('click', function() {
+                const textToSave = transcriptionEl.textContent;
+                if (textToSave.trim() !== '') {
+                    // Simular guardado (en una implementación real se guardaría en base de datos)
+                    alert('Transcripción guardada con éxito');
+                } else {
+                    alert('No hay texto para guardar');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
